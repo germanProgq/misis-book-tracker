@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#433047">
+  <title>Книжная полка — личный читательский дневник</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="cover">
+      <div>
+        <h1>Книжная полка</h1>
+        <p>Личный читательский дневник</p>
+      </div>
+      <div class="books" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </header>
+  <main id="main">
+    <section aria-labelledby="catalog-heading" class="catalog">
+      <h2 id="catalog-heading">Найти книгу</h2>
+      <form id="search-form" novalidate>
+        <label for="query">Название книги или автор</label>
+        <div class="search-line">
+          <input type="search" id="query" placeholder="Например, «Мастер и Маргарита»">
+          <button type="submit" class="primary">Найти</button>
+        </div>
+      </form>
+      <p id="search-message" class="message" role="status"></p>
+      <ul id="results" aria-label="Результаты поиска"></ul>
+      <details class="manual">
+        <summary>Добавить книгу вручную</summary>
+        <form id="manual-form" novalidate>
+          <label for="manual-title">Название книги</label>
+          <input id="manual-title" type="text">
+          <label for="manual-author">Автор (необязательно)</label>
+          <input id="manual-author" type="text">
+          <button type="submit" class="primary">Добавить на полку</button>
+        </form>
+        <p id="manual-message" class="message" role="status"></p>
+      </details>
+    </section>
+    <section class="shelf" aria-labelledby="shelf-heading">
+      <div class="shelf-header">
+        <h2 id="shelf-heading">Моя полка <span id="shelf-count">0</span></h2>
+        <div class="filter">
+          <label for="filter">Показать</label>
+          <select id="filter">
+            <option value="all">Все книги</option>
+            <option value="planned">В планах</option>
+            <option value="reading">Читаю</option>
+            <option value="read">Прочитано</option>
+          </select>
+        </div>
+      </div>
+      <p id="storage-message" class="message" role="status"></p>
+      <p id="shelf-message" class="message" role="status"></p>
+      <ul id="shelf" aria-label="Книги на полке"></ul>
+    </section>
+  </main>
+  <footer>Данные каталога предоставляет <a href="https://openlibrary.org/">Open Library</a>.</footer>
+</body>
+</html>
